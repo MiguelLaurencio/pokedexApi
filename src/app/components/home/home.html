@@ -1,0 +1,228 @@
+<div class="pokedex-container">
+  <header class="pokedex-header">
+    <div class="header-left">
+      <div class="pokeball-icon">
+        <img src="3d.png" alt="">
+      </div>
+      <h1 (click)="goToHome()" class="pokedex-title">Pokédex</h1>
+      <div class="pokeball-icon">
+        <img src="3d.png" alt="">
+      </div>
+    </div>
+    <div class="header-right">
+      <button (click)="logout()" class="logout-btn">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <div class="pokedex-main">
+    <div class="left-sidebar">
+      <div class="sidebar-control" (click)="toggleExpandedDetails()" [class.disabled]="!selectedPokemon">
+        <div class="arrow" [class.rotated]="showExpandedDetails">▶</div>
+      </div>
+    </div>
+
+    <div class="left-panel">
+      <div class="pokemon-display">
+        
+        @if (loading) {
+          <div class="loading-display">
+            <div class="pokeball-spinner"></div>
+            <p>Cargando...</p>
+            <img src="run.gif" alt="">
+          </div>
+        } @else if (errorMessage) {
+          <div class="error-display">
+            {{ errorMessage }}
+          </div>
+        } @else if (selectedPokemon) {
+          <div class="pokemon-info-display">
+            <div class="pokemon-sprite">
+              <img [src]="selectedPokemon.sprites.other['official-artwork'].front_default || selectedPokemon.sprites.front_default" 
+                   [alt]="selectedPokemon.name"
+                   class="pokemon-image">
+            </div>
+            <div class="pokemon-details">
+              <h2>{{ selectedPokemon.name | titlecase }}</h2>
+              <p class="pokemon-number">No. {{ selectedPokemon.id.toString().padStart(3, '0') }}</p>
+              <div class="pokemon-types">
+                <span *ngFor="let type of selectedPokemon.types" 
+                      class="type-badge" 
+                      [style.background-color]="getTypeColor(type.type.name)">
+                  {{ type.type.name | titlecase }}
+                </span>
+              </div>
+              
+              @if (showExpandedDetails) {
+                <div class="expanded-details">
+                  <div class="pokemon-stats">
+                    <div class="stat-row">
+                      <span class="stat-label">Altura:</span>
+                      <span class="stat-value">{{ selectedPokemon.height / 10 }}m</span>
+                    </div>
+                    <div class="stat-row">
+                      <span class="stat-label">Peso:</span>
+                      <span class="stat-value">{{ selectedPokemon.weight / 10 }}kg</span>
+                    </div>
+                  </div>
+                  <div class="pokemon-description">
+                    <h4>Descripción:</h4>
+                    <p>{{ getPokemonDescription(selectedPokemon) }}</p>
+                  </div>
+                  <div class="pokemon-abilities">
+                    <h4>Habilidades:</h4>
+                    <div class="abilities-list">
+                      <span *ngFor="let ability of selectedPokemon.abilities" class="ability-badge">
+                        {{ ability.ability.name | titlecase }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="welcome-display">
+            <div class="welcome-icon">
+              <img src="run.gif" alt="">
+            </div>
+            <h2>¡Bienvenido!</h2>
+            <p>Selecciona un Pokémon de la lista para ver sus detalles</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="pokemon-list-header">
+        <h3>Lista de Pokémon 
+          @if (selectedType) {
+            <span class="filter-indicator">
+              ({{ selectedType | titlecase }})
+            </span>
+          }
+          <span class="pokemon-count">({{ filteredPokemonList.length }}/{{ pokemonList.length }})</span>
+        </h3>
+        <div class="list-controls">
+          <button (click)="loadRandomPokemon()" class="random-btn">🎲 Aleatorio</button>
+          <button (click)="showSearch()" class="search-btn">🔍 Buscar</button>
+          <button (click)="showTypeSearch()" class="type-btn">⚡ Tipos</button>
+        </div>
+      </div>
+      
+      <div class="pokemon-list">
+        @if (loading) {
+          <div class="loading-list">
+            <div class="pokeball-spinner"></div>
+            <p>Cargando lista...</p>
+          </div>
+        } @else if (filteredPokemonList.length === 0) {
+          <div class="no-results">
+            <p>No se encontraron Pokémon de este tipo</p>
+          </div>
+        } @else {
+          @for (pokemon of filteredPokemonList; track pokemon.id) {
+            <div class="pokemon-list-item"
+                 [class.selected]="selectedPokemon?.id === pokemon.id"
+                 (click)="selectPokemon(pokemon)">
+              <div class="pokemon-mini-sprite">
+                <img [src]="pokemon.sprites.front_default" 
+                     [alt]="pokemon.name"
+                     class="mini-sprite">
+              </div>
+              <div class="pokemon-list-info">
+                <span class="pokemon-list-number">No. {{ pokemon.id.toString().padStart(3, '0') }}</span>
+                <span class="pokemon-list-name">{{ pokemon.name | titlecase }}</span>
+              </div>
+              @if (selectedPokemon?.id === pokemon.id) {
+                <div class="selection-arrow">▶</div>
+              }
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (showSearchModal) {
+    <div class="search-modal">
+      <div class="search-modal-content">
+        <div class="search-header">
+          <h3>Buscar Pokémon</h3>
+          <button (click)="closeSearch()" class="close-btn">✕</button>
+        </div>
+        <div class="search-form">
+          <input [(ngModel)]="searchName" 
+                 placeholder="Ingresa el nombre del Pokémon"
+                 class="search-input"
+                 (keyup.enter)="searchPokemon()">
+          <button (click)="searchPokemon()" 
+                  [disabled]="loading"
+                  class="search-submit-btn">
+            {{ loading ? 'Buscando...' : 'Buscar' }}
+          </button>
+        </div>
+        @if (errorMessage) {
+          <div class="search-error">
+            {{ errorMessage }}
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (showTypeModal) {
+    <div class="search-modal">
+      <div class="search-modal-content">
+        <div class="search-header">
+          <h3>🔍 Filtrar por Tipo</h3>
+          <button (click)="closeTypeSearch()" class="close-btn">✕</button>
+        </div>
+        <div class="search-form">
+          <div class="type-info">
+            <p class="type-help">Selecciona un tipo para filtrar los Pokémon:</p>
+          </div>
+          <select [(ngModel)]="selectedType" class="type-select">
+            <option value="">🌐 Todos los tipos</option>
+            <option *ngFor="let type of pokemonTypes" [value]="type.name">
+              {{ type.name | titlecase }}
+            </option>
+          </select>
+          <div class="button-group">
+            <button (click)="filterByType()" 
+                    [disabled]="loading || !selectedType"
+                    class="search-submit-btn">
+              {{ loading ? 'Filtrando...' : '🔍 Filtrar' }}
+            </button>
+            <button (click)="closeTypeSearch()" 
+                    class="cancel-btn">
+              ❌ Cancelar
+            </button>
+          </div>
+        </div>
+        @if (errorMessage) {
+          <div class="search-error" [class.success]="errorMessage.includes('Se encontraron')">
+            {{ errorMessage }}
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <footer class="pokedex-footer">
+    <p>Pokédex v1.0 | Desarrollado con Angular</p>
+    <div class="footer-controls">
+      <button (click)="loadMorePokemon()" 
+              [disabled]="loading"
+              class="footer-btn" 
+              title="Cargar más Pokémon">
+        <kbd>↓</kbd>
+      </button>
+      <button (click)="loadLessPokemon()" 
+              [disabled]="loading"
+              class="footer-btn" 
+              title="Mostrar menos Pokémon">
+        <kbd>↑</kbd>
+      </button>
+    </div>
+  </footer>
+</div>

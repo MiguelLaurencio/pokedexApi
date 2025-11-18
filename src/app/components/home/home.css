@@ -1,0 +1,483 @@
+/* =====================
+   🎨 Estilos Generales
+===================== */
+* {
+  box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Orbitron', 'Courier New', Courier, monospace;
+  background: linear-gradient(180deg, #E8F4FD, #cce6f7);
+  color: #333;
+}
+
+/* =====================
+   🔝 Header
+===================== */
+.pokedex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  background: linear-gradient(90deg, #1E4A6B, #256D85);
+  color: white;
+  border-bottom: 4px solid #87CEEB;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.25);
+}
+
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pokeball-icon {
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pokeball-icon img {
+  width: 80px;
+  height: 20%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s ease;
+}
+
+.pokeball-icon img:hover {
+  transform: rotate(360deg) scale(1.1);
+}
+
+.pokedex-title {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 2rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 2px;
+}
+
+.pokedex-title:hover {
+  transform: scale(1.05);
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+  color: #FFD700;
+}
+
+.logout-btn {
+  background-color: #256D85;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: #3a6bb8;
+  transform: translateY(-2px);
+  box-shadow: 0 0 10px rgba(58, 107, 184, 0.6);
+}
+
+/* =====================
+   🖼 Main Layout
+===================== */
+.pokedex-main {
+  display: flex;
+  height: calc(100vh - 80px);
+}
+
+.left-sidebar {
+  width: 40px;
+  background-color: #1E4A6B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-control {
+  cursor: pointer;
+  padding: 10px;
+  color: white;
+  transition: 0.3s;
+}
+
+.sidebar-control.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.arrow {
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+.arrow.rotated {
+  transform: rotate(90deg);
+}
+
+/* =====================
+   🧾 Left Panel
+===================== */
+.left-panel {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: #F7FBFE;
+}
+
+.pokemon-display {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+  padding: 20px;
+}
+
+.loading-display, .error-display, .welcome-display {
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.welcome-display {
+  background: linear-gradient(135deg, #E8F4FD, #cce6f7);
+  border-radius: 12px;
+}
+
+.welcome-icon {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.welcome-icon img {
+  width: 150px;
+  height: 50px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+.pokemon-info-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pokemon-image {
+  width: 180px;
+  height: auto;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.pokemon-image:hover {
+  transform: scale(1.1) rotate(2deg);
+}
+
+.pokemon-details {
+  text-align: center;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.pokemon-details h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 10px 0;
+}
+
+.pokemon-number {
+  color: #666;
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  margin: 5px;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+/* Expanded Details */
+.expanded-details {
+  margin-top: 15px;
+  text-align: left;
+  width: 100%;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 0;
+}
+
+.ability-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  margin: 4px;
+  background: #f0f4f8;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #333;
+}
+
+/* =====================
+   📜 Right Panel
+===================== */
+.right-panel {
+  width: 320px;
+  border-left: 3px solid #87CEEB;
+  background: #F0F8FF;
+  display: flex;
+  flex-direction: column;
+}
+
+.pokemon-list-header {
+  padding: 15px;
+  background: #1E4A6B;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.list-controls button {
+  margin-left: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: none;
+  background: #256D85;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.list-controls button:hover {
+  background: #3a6bb8;
+}
+
+.pokemon-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+/* Scrollbar personalizada */
+.pokemon-list::-webkit-scrollbar {
+  width: 6px;
+}
+.pokemon-list::-webkit-scrollbar-track {
+  background: #1E4A6B;
+}
+.pokemon-list::-webkit-scrollbar-thumb {
+  background: #87CEEB;
+  border-radius: 10px;
+}
+.pokemon-list::-webkit-scrollbar-thumb:hover {
+  background: #5bb7d4;
+}
+
+.pokemon-list-item {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 10px;
+  padding: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 500;
+}
+
+.pokemon-list-item:hover {
+  background: #f1f9ff;
+}
+
+.pokemon-list-item.selected {
+  border: 2px solid #256D85;
+}
+
+.mini-sprite {
+  width: 50px;
+  height: auto;
+  transition: transform 0.2s ease;
+}
+
+.mini-sprite:hover {
+  transform: scale(1.3);
+}
+
+.selection-arrow {
+  margin-left: auto;
+  color: #256D85;
+  font-size: 18px;
+}
+
+/* =====================
+   🔍 Search Modal
+===================== */
+.search-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.search-modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  width: 350px;
+  max-width: 90%;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.search-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.search-form {
+  margin-top: 15px;
+}
+
+.search-input, .type-select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.search-submit-btn, .cancel-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.search-submit-btn {
+  background: #256D85;
+  color: white;
+}
+
+.search-submit-btn:hover {
+  background: #3a6bb8;
+}
+
+.cancel-btn {
+  background: #ddd;
+}
+
+.cancel-btn:hover {
+  background: #bbb;
+}
+
+/* =====================
+   ⬇ Footer
+===================== */
+.pokedex-footer {
+  padding: 12px;
+  background: #1E4A6B;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-controls button {
+  margin-left: 8px;
+  background: #256D85;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.footer-controls button:hover {
+  background: #3a6bb8;
+}
+
+
+@media (max-width: 768px) {
+  .pokedex-main {
+    flex-direction: column;
+  }
+  .right-panel {
+    width: 100%;
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .right-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-radius: 15px 15px 0 0;
+    height: 220px;
+  }
+}
